@@ -1,0 +1,1198 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/icon.jpg">
+  <link rel="icon" href="/img/icon.jpg">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="is_coward">
+  <meta name="keywords" content="个人博客">
+  
+    <meta name="description" content="常见 git 提交规范 &amp;&amp; 常见 git 命令使用">
+<meta property="og:type" content="article">
+<meta property="og:title" content="git-develop">
+<meta property="og:url" content="https://e/2026/12/07/git-develop/index.html">
+<meta property="og:site_name" content="is_coward&#39;s blog">
+<meta property="og:description" content="常见 git 提交规范 &amp;&amp; 常见 git 命令使用">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://e/img/git-develop/image1.png">
+<meta property="og:image" content="https://e/img/git-develop/image1.png">
+<meta property="article:published_time" content="2026-12-07T08:42:10.000Z">
+<meta property="article:modified_time" content="2026-12-07T11:42:31.592Z">
+<meta property="article:author" content="is_coward">
+<meta property="article:tag" content="个人博客">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://e/img/git-develop/image1.png">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>git-develop - is_coward&#39;s blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"e","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>is_coward</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="git-develop"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-07 16:42" pubdate>
+          2026年12月7日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          5.8k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          49 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">git-develop</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="开发"><a href="#开发" class="headerlink" title="开发"></a>开发</h1><h2 id="常见-git-提交规范"><a href="#常见-git-提交规范" class="headerlink" title="常见 git 提交规范"></a>常见 git 提交规范</h2><table>
+<thead>
+<tr>
+<th>类型 (Type)</th>
+<th>含义</th>
+<th>对应场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>feat</code></strong></td>
+<td>新功能 (Feature)</td>
+<td>增加了用户可见的新功能。（会导致版本号 MINOR 增加）</td>
+</tr>
+<tr>
+<td><strong><code>fix</code></strong></td>
+<td>修复 Bug</td>
+<td>修复了代码中的错误。（会导致版本号 PATCH 增加）</td>
+</tr>
+<tr>
+<td><strong><code>docs</code></strong></td>
+<td>文档 (Documentation)</td>
+<td>仅修改了文档（如 README、注释）。</td>
+</tr>
+<tr>
+<td><strong><code>style</code></strong></td>
+<td>格式 (Formatting)</td>
+<td>不影响代码逻辑的格式调整（如空格、缩进、逗号，不是指 CSS 样式）。</td>
+</tr>
+<tr>
+<td><strong><code>refactor</code></strong></td>
+<td>重构 (Refactor)</td>
+<td>代码重构，既不增加新功能，也不修复 Bug。</td>
+</tr>
+<tr>
+<td><strong><code>perf</code></strong></td>
+<td>性能优化 (Performance)</td>
+<td>提升性能的代码修改。</td>
+</tr>
+<tr>
+<td><strong><code>test</code></strong></td>
+<td>测试 (Testing)</td>
+<td>添加缺失的测试或修改现有测试。</td>
+</tr>
+<tr>
+<td><strong><code>chore</code></strong></td>
+<td>杂项 (Chore)</td>
+<td>构建过程、依赖库、工具配置的变动（如升级依赖、修改 <code>.gitignore</code>）。</td>
+</tr>
+</tbody></table>
+<h2 id="常用-git-命令"><a href="#常用-git-命令" class="headerlink" title="常用 git 命令"></a>常用 git 命令</h2><p><img src="/../img/git-develop/image1.png" srcset="/img/loading.gif" lazyload alt="image\.png"></p>
+<h3 id="一、-远程同步与提交（日常开发核心循环）"><a href="#一、-远程同步与提交（日常开发核心循环）" class="headerlink" title="一、 远程同步与提交（日常开发核心循环）"></a>一、 远程同步与提交（日常开发核心循环）</h3><h4 id="1-git-fetch"><a href="#1-git-fetch" class="headerlink" title="1. git fetch"></a>1. <strong><code>git fetch</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：下载远程更新但不合并（安全无污染）。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git fetch --all --prune</code></p>
+</li>
+<li><p><strong>参数说明</strong>：<code>--all</code> 获取所有远程仓库更新；<code>--prune</code> 清理本地已失效的远程分支追踪记录（防分支堆积）。</p>
+</li>
+</ul>
+<h4 id="2-git-pull"><a href="#2-git-pull" class="headerlink" title="2. git pull"></a>2. <strong><code>git pull</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：拉取远程更新并合并到本地。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git pull --rebase --autostash</code></p>
+</li>
+<li><p><strong>参数说明</strong>：<code>--rebase</code> 以变基方式合并，保持提交历史成一条直线；<code>--autostash</code> 在拉取前自动暂存未提交的修改，拉取后自动恢复，防止冲突。</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>为什么“结果历史”不同？</strong></p>
+<ul>
+<li><p><code>pull</code>（merge）：因为本地有提交，远端也有新提交，Git 会保留两条线，并生成一个新的“合并提交（Merge Commit）”。结果：分叉的网状历史。</p>
+</li>
+<li><p><code>pull --rebase</code>：Git 会把你在本地新写的提交暂时“拔下来”，先把本地更新到远端最新状态，然后再把你拔下来的提交“重新贴（replay）”到最新代码的后面。结果：一条笔直的直线。</p>
+</li>
+</ul>
+<p><strong>为什么“冲突解决”不同？（重点）</strong></p>
+<ul>
+<li><p><code>pull</code>（merge）：把两个分支直接撞在一起。有冲突？Git 喊你一次性把这几处冲突全部解决完，然后提交。</p>
+</li>
+<li><p><code>pull --rebase</code>：因为你本地的提交是被“一个一个重新应用”到远端代码上的，所以如果远端代码改了，Git 会按顺序逐个提交去跟你远程的修改比对。如果有冲突，它会停下来让你解决第一个，解决完用 <code>git add</code> 后，执行 <code>git rebase --continue</code> 去解决下一个。这就叫“逐个提交解决”。</p>
+</li>
+</ul>
+<p><strong>为什么“是否改写 Hash”不同？（最关键的区别）</strong></p>
+<ul>
+<li><p>Commit Hash 是由提交内容、时间戳、父节点等算出来的唯一指纹。</p>
+</li>
+<li><p><code>merge</code>：没有动你原来的提交，只是在上面加了一个新的合并节点。所以你本地的 Commit Hash 不会变。</p>
+</li>
+<li><p><code>rebase</code>：你的提交被重新“贴”到了新代码上，它的父节点变了，时间也变了，所以它算出来的 Hash 必然改变。</p>
+</li>
+</ul>
+<p><strong>为什么“适合”场景不同？（解答你的核心疑惑）</strong></p>
+<p>这就是那句“黄金法则”背后的原因：</p>
+<ul>
+<li><p>日常个人分支同步用 <code>pull --rebase</code>：<br>你本地的分支只有你一个人在写。你把你本地的历史“整容”拉直，不影响任何人。这能保证你最终提 PR 或合并进主分支时，历史是干净的一条线，没有杂乱的“合并其他分支”的节点。</p>
+</li>
+<li><p>公共分支（如 main &#x2F; master）合并用 <code>merge --no-ff</code>：<br>公共分支是多人共享的。如果你在 <code>main</code> 上用了 <code>rebase</code>，你会改写 <code>main</code> 的 Hash。这时候你同事本地拉代码，会直接冲突报错，因为 Git 发现历史被篡改了，这是极其危险的团队协作灾难。使用 <code>merge</code> 尽管多了个合并节点，但它绝对安全、真实地保留了所有历史痕迹。</p>
+</li>
+</ul>
+</blockquote>
+<h4 id="3-git-push"><a href="#3-git-push" class="headerlink" title="3. git push"></a>3. <strong><code>git push</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：推送本地提交到远程仓库。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git push -u origin &lt;branch&gt;</code></p>
+</li>
+<li><p><strong>参数说明</strong>：<code>-u</code> 首次推送时建立本地与远程分支的绑定关系，以后只需输入 <code>git push</code> 即可。</p>
+</li>
+</ul>
+<h4 id="4-git-commit"><a href="#4-git-commit" class="headerlink" title="4. git commit"></a>4. <strong><code>git commit</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：将暂存区的内容创建为一次提交。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git commit -m &quot;feat: xxx&quot;</code></p>
+</li>
+<li><p><strong>规范建议</strong>：建议遵循 Conventional Commits 规范（如 <code>feat:</code> 新功能, <code>fix:</code> 修复 Bug, <code>docs:</code> 文档更新等）。</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>编辑 commit message</strong></p>
+<p><strong>最近一次（未 push）：</strong></p>
+<p>bash复制</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs Bash">git commit --amend -m <span class="hljs-string">&quot;new message&quot;</span><br></code></pre></td></tr></table></figure>
+
+</blockquote>
+<h3 id="二、-分支管理与合并（多线开发必用）"><a href="#二、-分支管理与合并（多线开发必用）" class="headerlink" title="二、 分支管理与合并（多线开发必用）"></a>二、 分支管理与合并（多线开发必用）</h3><h4 id="5-git-branch"><a href="#5-git-branch" class="headerlink" title="5. git branch"></a>5. <strong><code>git branch</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：管理、查看分支。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git branch -a</code>（查看本地+远程所有分支）；<code>git branch -D &lt;name&gt;</code>（强制删除本地分支，注意：有未合并代码时慎用）。</p>
+</li>
+</ul>
+<h4 id="6-git-checkout"><a href="#6-git-checkout" class="headerlink" title="6. git checkout"></a>6. <strong><code>git checkout</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：切换分支或恢复文件（老牌全能命令）。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git checkout -b feat/xxx</code></p>
+</li>
+<li><p><strong>参数说明</strong>：<code>-b</code> 创建新分支并立即切换到该分支。*(进阶建议：新版 Git 推荐用 <em><code>git switch</code></em> 切分支，用 <em><code>git restore</code></em> 恢复文件，职责更清晰)*。</p>
+</li>
+</ul>
+<blockquote>
+<ul>
+<li><p><code>git switch</code>（只管切分支）：</p>
+<ul>
+<li><p>切到已有分支：<code>git switch main</code></p>
+</li>
+<li><p>创建并切到新分支：<code>git switch -c new-feature</code>（相当于以前的 <code>checkout -b</code>）</p>
+</li>
+</ul>
+</li>
+<li><p><code>git restore</code>（只管恢复&#x2F;撤销文件）：</p>
+<ul>
+<li><p>撤销工作区（还没 add）的修改：<code>git restore index.html</code>（把 index.html 恢复到上次 commit 的状态）</p>
+</li>
+<li><p>撤销暂存区（已经 add）的修改：<code>git restore --staged index.html</code>（把它从暂存区拿出来，但保留你修改的代码）</p>
+</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<h4 id="7-git-merge"><a href="#7-git-merge" class="headerlink" title="7. git merge"></a>7. <strong><code>git merge</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：将另一个分支合并到当前分支。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git merge --no-ff &lt;branch&gt;</code></p>
+</li>
+<li><p><strong>参数说明</strong>：<code>--no-ff</code> 禁用快进合并。强制生成一个合并节点（Merge Commit），这样在提交历史中能清晰看出“这里曾经合并过一个功能分支”。</p>
+</li>
+</ul>
+<blockquote>
+<ul>
+<li><p>什么是快进合并？<br>假设从 <code>main</code> 切出 <code>feature</code> 后，<code>main</code> 分支没有任何新提交。当 <code>feature</code> 开发完合并回 <code>main</code> 时，Git 发现只需要把 <code>main</code> 的指针往前移动一下，就能指向 <code>feature</code> 的最新提交。这叫快进合并（fast-forward）。它的特征是：不会产生新的 commit 节点，历史是一条直线。</p>
+</li>
+<li><p><code>--no-ff</code> 是什么？<br>禁止快进。即使 <code>main</code> 没动，Git 也会强制生成一个新的“合并提交（Merge Commit）”。</p>
+<ul>
+<li>为什么用？ 因为快进合并后，Git 历史里看不出你曾经开过一个 <code>feature</code> 分支，它看起来就像是你直接在 <code>main</code> 上写了一堆代码。加了 <code>--no-ff</code>，历史记录里会有清晰的一个节点写着 “Merge branch ‘feature’”，能清楚知道这里是个功能分支的合并点。</li>
+</ul>
+</li>
+</ul>
+<p>虽然 <code>merge</code> 和 <code>rebase</code> 最终的目的都是把分支 A 的代码“弄进”分支 B，但它们的“主次立场”和“动作方向”是完全相反的：</p>
+<ul>
+<li><p><code>merge</code> 是“宾主尽欢”：当前所在的分支是“主”（接收方），被合并的分支是“宾”（提供方）。</p>
+</li>
+<li><p><code>rebase</code> 是“鸠占鹊巢”：把当前所在分支的提交“连根拔起”，重新嫁接到目标分支上。</p>
+</li>
+</ul>
+<p>假设初始状态是：</p>
+<ul>
+<li><p><strong>main 分支</strong>：<code>A -&gt; B -&gt; D</code></p>
+</li>
+<li><p><strong>feature 分支</strong>：<code>A -&gt; B -&gt; C</code>（注意：它还是基于 B 切出来的，没有 D）</p>
+</li>
+</ul>
+<p>现在你站在 <code>feature</code> 分支上，想要把 <code>main</code> 的最新的 <code>D</code> 同步过来：</p>
+<p>1. <code>git merge main</code>（你在 feature 上执行）</p>
+<ul>
+<li><p><strong>动作</strong>：把 <code>main</code> 分支的内容拉过来，和当前的 <code>feature</code> 合并。</p>
+</li>
+<li><p><strong>结果</strong>：Git 会保留你原有的提交 <code>C</code>，并创建一个**全新的合并节点 ****<code>M</code>**。这个 <code>M</code> 同时指向 <code>C</code> 和 <code>D</code>（它有两个“父亲”）。</p>
+</li>
+<li><p><strong>历史形状</strong>：产生了明显的分叉。</p>
+<figure class="highlight plaintext"><figcaption><span>Text</span></figcaption><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs Plain">C --- M (合并节点)<br>     /     /<br>A - B --- D (main)<br></code></pre></td></tr></table></figure></li>
+</ul>
+<p>2. <code>git rebase main</code>（你在 feature 上执行）</p>
+<ul>
+<li><p><strong>动作</strong>：把你的 <code>feature</code> 分支“连根拔起”，重新接在 <code>main</code> 的最前端。Git 会先找到两个分支的共同祖先（B），把 <code>feature</code> 独有的提交 <code>C</code> 暂时拔下来。然后把 <code>feature</code> 的基座强行指到 <code>main</code> 的最新提交 <code>D</code> 上。最后，把 <code>C</code> 重新应用到 <code>D</code> 后面（此时会生成一个全新的提交 <code>C&#39;</code>）。</p>
+</li>
+<li><p><strong>结果</strong>：没有合并节点。你的 <code>feature</code> 分支变成了一条直线。但注意，<code>C</code> 的 Hash 变了，变成了 <code>C&#39;</code>。</p>
+</li>
+<li><p><strong>历史形状</strong>：完美的一条直线。</p>
+<figure class="highlight plaintext"><figcaption><span>Text</span></figcaption><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs Plain">A - B - D (main) - C&#x27; (feature)<br></code></pre></td></tr></table></figure></li>
+</ul>
+</blockquote>
+<h4 id="8-git-rebase"><a href="#8-git-rebase" class="headerlink" title="8. git rebase"></a>8. <strong><code>git rebase</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：变基，修改提交历史，保持线性整洁。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git rebase -i HEAD~3</code></p>
+</li>
+<li><p><strong>参数说明</strong>：<code>-i</code> 交互式变基，<code>HEAD~3</code> 表示最近 3 次提交。常用于合并、修改或删除最近的几次提交记录（让历史更干净）。</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>更早的历史提交：</strong></p>
+<p>bash复制</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs Bash">git rebase -i HEAD~3   *# 回溯最近 3 次*<br></code></pre></td></tr></table></figure>
+
+<p>将目标提交前的 <code>pick</code> 改为 <code>reword</code>，保存后逐个编辑。rebase 交互命令速记：</p>
+<ul>
+<li><p><strong>pick</strong></p>
+<ul>
+<li><strong>效果</strong>：保留不变（保留该提交，什么都不做）</li>
+</ul>
+</li>
+<li><p><strong>reword</strong></p>
+<ul>
+<li><strong>效果</strong>：只改 message（保留代码改动，只修改提交信息）</li>
+</ul>
+</li>
+<li><p><strong>edit</strong></p>
+<ul>
+<li><strong>效果</strong>：暂停，改内容 + message（暂停变基过程，允许你修改代码内容，修改完后再继续并修改提交信息）</li>
+</ul>
+</li>
+<li><p><strong>squash</strong></p>
+<ul>
+<li><strong>效果</strong>：合并到上一个提交，保留 message（将当前提交与上一个提交合并，并保留双方的提交信息以供编辑）</li>
+</ul>
+</li>
+<li><p><strong>fixup</strong></p>
+<ul>
+<li><strong>效果</strong>：合并到上一个提交，丢弃 message（将当前提交与上一个提交合并，直接丢弃当前提交的 message）</li>
+</ul>
+</li>
+</ul>
+<p><strong>压缩多个提交</strong></p>
+<p>PR 前把零散的 WIP 提交压缩，三种方式：</p>
+<p>bash复制</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs Bash">*# 方式一：交互式 rebase（最常用）*<br>git rebase -i HEAD~4    *# 除第一个外全改为 squash# *<br><br>*方式二：soft reset 后重提*<br>git reset --soft HEAD~3<br>git commit -m <span class="hljs-string">&quot;feat: complete feature X&quot;</span><br><br>*# 方式三：merge 时压缩*<br>git merge --squash feat/feature-branch<br>git commit -m <span class="hljs-string">&quot;feat: add feature X&quot;</span><br></code></pre></td></tr></table></figure>
+
+</blockquote>
+<h4 id="9-git-cherry-pick"><a href="#9-git-cherry-pick" class="headerlink" title="9. git cherry-pick"></a>9. <strong><code>git cherry-pick</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：精准挑选某个特定的提交，应用到当前分支。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git cherry-pick &lt;commit-hash&gt;</code></p>
+</li>
+<li><p><strong>使用场景</strong>：在 A 分支修了 Bug，想直接把这个修复复制到 B 分支（如线上紧急热修复）。</p>
+</li>
+</ul>
+<blockquote>
+<p>场景：你在 <code>feature-A</code> 分支上写了一个很棒的 Bug 修复（提交 Hash 为 <code>abc123</code>），但你现在需要在 <code>main</code> 分支上也应用这个修复。</p>
+<ul>
+<li><p>你不需要把整个 <code>feature-A</code> 合并过来（因为里面可能有还没写完的乱七八糟的代码）。</p>
+</li>
+<li><p>你可以执行：<code>git cherry-pick abc123</code>。</p>
+</li>
+<li><p>效果：Git 会把那个提交里的代码改动“摘”出来，直接在当前的 <code>main</code> 分支上重新提交一次。相当于“精准复制某一次提交”。</p>
+</li>
+</ul>
+<p><strong><code>git merge</code></strong>** vs <strong><strong><code>git rebase</code></strong></strong> vs ****<code>git cherry-pick</code>**</p>
+<p>三者都用于将代码从一个分支转移到另一个分支，但方式不同：</p>
+<ul>
+<li><p><strong>merge</strong>：合并整个分支的所有提交，保留分叉历史</p>
+</li>
+<li><p><strong>rebase</strong>：把当前分支的提交”搬”到目标分支后面，历史变线性</p>
+</li>
+<li><p><strong>cherry-pick</strong>：只挑某一个或几个提交，不合并整个分支</p>
+</li>
+</ul>
+</blockquote>
+<h3 id="三、-撤销、暂存与查看（后悔药与防翻车）"><a href="#三、-撤销、暂存与查看（后悔药与防翻车）" class="headerlink" title="三、 撤销、暂存与查看（后悔药与防翻车）"></a>三、 撤销、暂存与查看（后悔药与防翻车）</h3><h4 id="10-git-stash"><a href="#10-git-stash" class="headerlink" title="10. git stash"></a>10. <strong><code>git stash</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：临时储藏工作区的修改（切分支必备）。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git stash push -u -m &quot;desc&quot;</code></p>
+</li>
+<li><p><strong>参数说明</strong>：<code>-u</code> 连未追踪的文件（新文件）一起暂存，<code>-m</code> 加备注。*(恢复时用 <code>git stash pop</code>)*。</p>
+</li>
+</ul>
+<blockquote>
+<ul>
+<li>如何查看所有暂存：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs Bash">git stash list<br><span class="hljs-comment"># 输出类似：</span><br><span class="hljs-comment"># stash@&#123;0&#125;: On main: 首页开发中</span><br><span class="hljs-comment"># stash@&#123;1&#125;: WIP on main: 登录接口</span><br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>如何选择指定备注恢复：</li>
+</ul>
+<p>不要直接敲 <code>git stash pop</code>（默认恢复最近的一个 <code>stash@{0}</code>）。如果你要恢复列表中第二个（<code>stash@{1}</code>），请指定索引：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs Bash">git stash pop stash@&#123;1&#125;<br></code></pre></td></tr></table></figure>
+
+<p>（<code>pop</code> 表示恢复并从列表中删除该记录；<code>apply</code> 表示恢复但保留记录）。</p>
+</blockquote>
+<h4 id="11-git-reset"><a href="#11-git-reset" class="headerlink" title="11. git reset"></a>11. <strong><code>git reset</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：回退提交 &#x2F; 取消暂存（会修改历史，<strong>仅限本地未推送时使用</strong>）。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git reset --soft HEAD~1</code></p>
+</li>
+<li><p><strong>参数说明</strong>：<code>--soft</code> 撤销最近一次 commit，但<strong>保留</strong>改动的代码在暂存区。如果你想完全丢弃改动，使用 <code>--hard</code>（极度危险，慎用）。</p>
+</li>
+</ul>
+<h4 id="12-git-revert"><a href="#12-git-revert" class="headerlink" title="12. git revert"></a>12. <strong><code>git revert</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：安全撤销线上提交（生成一个新的反向提交）。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git revert &lt;commit-hash&gt;</code></p>
+</li>
+<li><p><strong>使用场景</strong>：代码已经 push 到远程，且别人也可能拉取了，绝对不能用 <code>reset</code>，只能用 <code>revert</code> 抵消之前的错误。</p>
+</li>
+</ul>
+<blockquote>
+<p><img src="/../img/git-develop/image1.png" srcset="/img/loading.gif" lazyload alt="image\.png"></p>
+</blockquote>
+<h4 id="13-git-diff"><a href="#13-git-diff" class="headerlink" title="13. git diff"></a>13. <strong><code>git diff</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：查看文件差异。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git diff --staged</code></p>
+</li>
+<li><p><strong>参数说明</strong>：<code>--staged</code> 查看已经 <code>git add</code> 到暂存区但还没提交的差异。不加参数则查看工作区尚未 add 的差异。</p>
+</li>
+</ul>
+<blockquote>
+<p><code>git diff</code> 就是告诉你：哪些文件的哪几行被改了。</p>
+<p>Git 有三个区域：工作区（你正在改的代码）、暂存区（add 了但没 commit 的代码）、本地仓库（commit 过的代码）。</p>
+<ul>
+<li><p><code>git diff</code>（无参数）：比较 工作区 vs 暂存区。<strong>看你现在手敲了啥还没 add</strong>。</p>
+</li>
+<li><p><code>git diff --staged</code>（或 <code>--cached</code>）：比较 暂存区 vs 本地仓库。<strong>看你刚才 add 了啥，准备提交啥</strong>。</p>
+</li>
+<li><p><code>git diff HEAD</code>：比较 工作区 vs 本地仓库。<strong>看你现在手敲的代码，比上一次提交，到底改了什么（包含 add 和没 add 的）</strong>。</p>
+</li>
+</ul>
+</blockquote>
+<h3 id="四、-仓库管理与辅助"><a href="#四、-仓库管理与辅助" class="headerlink" title="四、 仓库管理与辅助"></a>四、 仓库管理与辅助</h3><h4 id="14-git-tag"><a href="#14-git-tag" class="headerlink" title="14. git tag"></a>14. <strong><code>git tag</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：为特定的提交打上版本标签（常用于发版）。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git tag -a v1.0.0 -m &quot;Release&quot;</code></p>
+</li>
+<li><p><strong>参数说明</strong>：<code>-a</code> 创建带注释的标签（推荐），<code>-m</code> 填写版本说明。</p>
+</li>
+</ul>
+<h4 id="15-git-remote"><a href="#15-git-remote" class="headerlink" title="15. git remote"></a>15. <strong><code>git remote</code></strong></h4><ul>
+<li><p><strong>一句话</strong>：管理远程仓库的连接。</p>
+</li>
+<li><p><strong>最常用写法</strong>：<code>git remote add upstream &lt;url&gt;</code></p>
+</li>
+<li><p><strong>使用场景</strong>：在开源贡献中，<code>origin</code> 指你 fork 的自己的仓库，<code>upstream</code> 指原作者的主仓库，用于同步原作者的最新代码。</p>
+</li>
+</ul>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91/" class="category-chain-item">开发</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E5%BC%80%E5%8F%91/git/" class="category-chain-item">git</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>git-develop</div>
+      <div>https://e/2026/12/07/git-develop/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>is_coward</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月7日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
